@@ -17,6 +17,12 @@ pydantic-settings==2.1.0
 # Google Cloud Vision API
 google-cloud-vision==3.5.0
 
+# SAT Validation (SOAP/REST APIs)
+zeep==4.2.1
+requests==2.31.0
+lxml==4.9.3
+beautifulsoup4==4.12.2
+
 # Additional utilities
 python-dateutil==2.8.2
 Pillow==10.1.0

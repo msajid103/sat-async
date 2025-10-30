@@ -1,6 +1,6 @@
 # app/schemas/schemas.py
 from pydantic import BaseModel, EmailStr, Field, validator
-from typing import Optional, List
+from typing import Dict, Optional, List
 from datetime import datetime
 
 # User Schemas
@@ -107,7 +107,9 @@ class RFCValidationResponse(BaseModel):
     rfc: str
     is_valid: bool
     format_valid: bool
+    sat_verified: bool
     message: str
+    details: Optional[Dict] = None
 
 class CFDIValidationRequest(BaseModel):
     cfdi: str
@@ -115,6 +117,42 @@ class CFDIValidationRequest(BaseModel):
 class CFDIValidationResponse(BaseModel):
     cfdi: str
     is_valid: bool
+    format_valid: bool
+    sat_verified: bool
+    message: str
+    details: Optional[Dict] = None
+
+class CFDIFullValidationRequest(BaseModel):
+    cfdi: str
+    rfc_emisor: str = Field(..., min_length=12, max_length=13)
+    rfc_receptor: str = Field(..., min_length=12, max_length=13)
+    total: float = Field(..., gt=0)
+
+class CFDIFullValidationResponse(BaseModel):
+    cfdi: str
+    is_valid: bool
+    sat_verified: bool
+    message: str
+    details: Optional[Dict] = None
+    estado: Optional[str] = None
+    fecha_emision: Optional[datetime] = None
+    fecha_cancelacion: Optional[datetime] = None
+
+class BatchRFCValidationRequest(BaseModel):
+    rfc_list: List[str] = Field(..., max_items=50)
+
+class BatchRFCValidationResponse(BaseModel):
+    total: int
+    valid_count: int
+    invalid_count: int
+    results: List[Dict]
+
+class TaxpayerInfoRequest(BaseModel):
+    rfc: str = Field(..., min_length=12, max_length=13)
+
+class TaxpayerInfoResponse(BaseModel):
+    rfc: str
+    taxpayer_info: Dict
     message: str
 
 # Export Schemas

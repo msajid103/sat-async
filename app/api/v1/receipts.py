@@ -23,11 +23,13 @@ from app.schemas.schemas import (
 )
 from app.services.ocr_service import OCRService
 from app.services.validation_service import ValidationService
+from app.services.sat_service import SATValidationService
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
 ocr_service = OCRService()
 validation_service = ValidationService()
+sat_service = SATValidationService()
 
 @router.post("/upload", response_model=ReceiptResponse, status_code=status.HTTP_201_CREATED)
 async def upload_receipt(
