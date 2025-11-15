@@ -71,15 +71,17 @@ def create_refresh_token(data: dict) -> str:
             detail="Error creating refresh token"
         )
 
-def verify_token(token: str, token_type: str = "access") -> Optional[dict]:
-    """Verify a JWT token and return the payload"""
+def verify_token(token: str, token_type: str = "access") -> Optional[str]:
+    """Verify a JWT token and return the username (sub)"""
     try:
         payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])
         token_type_check: str = payload.get("type")
         
         if token_type_check != token_type:
             return None
-        return payload
+        
+        # Return just the username (sub), not the entire payload
+        return payload.get("sub")
     except JWTError as e:
         logger.warning(f"Token verification failed: {e}")
         return None
@@ -98,11 +100,7 @@ async def get_current_user(
         headers={"WWW-Authenticate": "Bearer"},
     )
     
-    payload = verify_token(token, "access")
-    if payload is None:
-        raise credentials_exception
-    
-    username: str = payload.get("sub")
+    username = verify_token(token, "access")
     if username is None:
         raise credentials_exception
     

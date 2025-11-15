@@ -180,27 +180,27 @@ async def get_current_user_info(
     """
     return current_user
 
-@router.post("/password-reset-request", response_model=MessageResponse)
-async def request_password_reset(
-    email: str,
-    db: Session = Depends(get_db)
-):
-    """
-    Request password reset (placeholder - implement email service)
-    """
-    user = db.query(User).filter(User.email == email).first()
+# @router.post("/password-reset-request", response_model=MessageResponse)
+# async def request_password_reset(
+#     email: str,
+#     db: Session = Depends(get_db)
+# ):
+#     """
+#     Request password reset (placeholder - implement email service)
+#     """
+#     user = db.query(User).filter(User.email == email).first()
     
-    if not user:
-        # Don't reveal if email exists
-        return {
-            "message": "If the email exists, a reset link will be sent",
-            "detail": "Password reset instructions sent"
-        }
+#     if not user:
+#         # Don't reveal if email exists
+#         return {
+#             "message": "If the email exists, a reset link will be sent",
+#             "detail": "Password reset instructions sent"
+#         }
     
-    # TODO: Implement actual password reset logic with email service
-    logger.info(f"Password reset requested for: {email}")
+#     # TODO: Implement actual password reset logic with email service
+#     logger.info(f"Password reset requested for: {email}")
     
-    return {
-        "message": "Password reset functionality will be implemented with email service",
-        "detail": "Please implement email service for production use"
-    }
+#     return {
+#         "message": "Password reset functionality will be implemented with email service",
+#         "detail": "Please implement email service for production use"
+#     }
