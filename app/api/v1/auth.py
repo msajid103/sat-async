@@ -88,8 +88,8 @@ async def register(
 
 @router.post("/login", response_model=Token)
 async def login(
-    user_credentials: UserLogin,
     request: Request,
+    form_data: OAuth2PasswordRequestForm = Depends(),
     db: Session = Depends(get_db)
 ):
     """
@@ -97,9 +97,9 @@ async def login(
     
     Returns access token and refresh token
     """
-    user = db.query(User).filter(User.username == user_credentials.username).first()
-    
-    if not user or not verify_password(user_credentials.password, user.hashed_password):
+    user = db.query(User).filter(User.username == form_data.username).first()
+
+    if not user or not verify_password(form_data.password, user.hashed_password):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Incorrect username or password",

@@ -33,8 +33,8 @@ cd receipt-ocr-backend
 
 2. **Create virtual environment**
 ```bash
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+python -m venv myvenv
+source myvenv/bin/activate  # On Windows: myvenv\Scripts\activate
 ```
 
 3. **Install dependencies**
@@ -45,25 +45,17 @@ pip install -r requirements.txt
 4. **Setup PostgreSQL database**
 ```bash
 # Create database
-createdb receipt_ocr_db
-
-# Or using psql
-psql -U postgres
-CREATE DATABASE receipt_ocr_db;
+# Format: postgresql://username:password@localhost:5432/database_name
+DATABASE_URL=postgresql+psycopg2://postgres:sajid123@localhost:5432/sat_async
+Run init_db.py file located in root of folder
 ```
 
-5. **Configure environment variables**
-```bash
-cp .env.example .env
-# Edit .env with your configuration
-```
 
 6. **Setup Google Cloud Vision**
 - Create a project in Google Cloud Console
 - Enable Vision API
 - Download credentials JSON file
-- Place it in `credentials/google-vision-credentials.json`
-- Update path in `.env` file
+- Place it in `credentials/credentials.json`
 
 7. **Run the application**
 ```bash
